@@ -15,9 +15,10 @@ jobs:
           gradle-version: '9.9.4'
       - name: compilar
         run: |
-          if [ -z "$(find . -name build.gradle)" ]; then unzip -q ./*.zip -d extraido; fi
-          cd "$(dirname "$(find . -name build.gradle | head -n 1)")"
+          unzip -q quicksters.zip -d extraido
+          cd extraido/quicksters
           gradle build --no-daemon
+          unzip -l build/libs/*.jar | grep br/quicksters/Quicksters.class
           mkdir -p "$GITHUB_WORKSPACE/saida"
           cp build/libs/*.jar "$GITHUB_WORKSPACE/saida/"
       - uses: actions/upload-artifact@v7
